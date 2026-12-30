@@ -10,6 +10,7 @@
  * Run:    ./listen_udp
  */
 #include "netdb.h"
+#include <unistd.h>
 #include "sys/socket.h"
 #include <errno.h>
 #include <stdio.h>
@@ -70,6 +71,7 @@ int main() {
   }
 
   printf("sent message: %s\n", msg);
+  close(sockfd);
 
   freeaddrinfo(servinfo);
   return 0;

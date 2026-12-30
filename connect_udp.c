@@ -11,6 +11,7 @@
 #include "netdb.h"
 #include "sys/socket.h"
 #include <errno.h>
+#include <unistd.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -66,6 +67,7 @@ int main() {
   printf("received message: %s\n", buffer);
 
   free(buffer);
+  close(sockfd);
   freeaddrinfo(servinfo);
   return 0;
 }
